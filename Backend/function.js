@@ -4,8 +4,12 @@ export function findRoomId(users) {
   return roomId;
 }
 
-export  function Wrapasync(fn) {
+export function Wrapasync(fn) {
   return function (req, res, next) {
     Promise.resolve(fn(req, res, next)).catch(next);
   };
+}
+
+export function owner() {
+  return "hello from manav";
 }

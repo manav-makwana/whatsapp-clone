@@ -12,6 +12,7 @@ import inforouter from "./routes/info.js";
 import newrouter from "./routes/CRUD.js";
 import connectSocket from "./socket/socket.js";
 import uploadrouter from "./routes/upload.js";
+import { owner } from "./function.js";
 
 app.use(express.json());
 app.use(
@@ -57,5 +58,7 @@ app.use("/new", newrouter);
 
 // all uploads routes
 app.use("/upload", uploadrouter);
+
+console.log(owner());
 
 app.use(errorMiddleware);
